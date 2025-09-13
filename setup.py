@@ -56,10 +56,10 @@ def setup_venv():
     
     # Create requirements.txt with necessary packages for YOLO MCP server
     requirements = [
+        "numpy==1.26.4",         # Numerical operations
+        "opencv-python==4.10.0.84", # For camera operations
         "mcp",           # Model Context Protocol for server
         "ultralytics",   # YOLO models
-        "opencv-python", # For camera operations
-        "numpy",         # Numerical operations
         "pillow"         # Image processing
     ]
     

@@ -242,7 +242,7 @@ def detect_objects(
 @mcp.tool()
 def segment_objects(
     image_data: str,
-    model_name: str = "yolov11n-seg.pt",
+    model_name: str = "yolo11n-seg.pt",
     confidence: float = 0.25,
     save_results: bool = False,
     is_path: bool = False
@@ -322,7 +322,7 @@ def segment_objects(
 @mcp.tool()
 def classify_image(
     image_data: str,
-    model_name: str = "yolov11n-cls.pt",
+    model_name: str = "yolo11n-cls.pt",
     top_k: int = 5,
     save_results: bool = False,
     is_path: bool = False
@@ -670,7 +670,7 @@ def list_available_models() -> List[str]:
     """List available YOLO models that actually exist on disk in any configured directory"""
     # Common YOLO model patterns
     model_patterns = [
-        "yolov11*.pt", 
+        "yolo11*.pt", 
         "yolov8*.pt"
     ]
     
@@ -737,7 +737,7 @@ def list_available_models() -> List[str]:
     """List available YOLO models that actually exist on disk in any configured directory"""
     # Common YOLO model patterns
     model_patterns = [
-        "yolov11*.pt", 
+        "yolo11*.pt", 
         "yolov8*.pt"
     ]
     
@@ -1148,7 +1148,7 @@ def comprehensive_image_analysis(
         analysis_results = {}
         
         # 1. Object detection
-        object_model = get_model("yolov11n.pt")
+        object_model = get_model("yolo11n.pt")
         with redirect_stdout_to_stderr():  # Add this context manager
             object_results = object_model.predict(image, conf=confidence, save=save_results)
         
